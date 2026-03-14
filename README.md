@@ -18,7 +18,7 @@ A local web app that generates tailored resumes using Claude. Paste a job listin
 ### Installation
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/Resume-Tailor.git
+git clone https://github.com/E-G-Security/Resume-Tailor.git
 cd Resume-Tailor
 npm install
 ```
