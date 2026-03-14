@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Tailor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <h1>Resume Tailor</h1>
+      <span class="header-hint">PDFs in <code>context-docs/</code> are automatically included as background context.</span>
+    </div>
+    <nav>
+      <button class="tab-btn active" data-tab="generate">Generate</button>
+      <button class="tab-btn" data-tab="history">History</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Generate Tab -->
+    <section id="tab-generate" class="tab-content active">
+      <div class="input-panel">
+        <div class="field">
+          <label for="job-listing">Job Listing</label>
+          <textarea id="job-listing" placeholder="Paste the full job listing here - company name, job title, and description all in one..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="guidance">Additional Guidance <span class="optional">(optional)</span></label>
+          <textarea id="guidance" rows="4" placeholder="Focus areas, insider tips, specific skills to emphasize, or any other instructions..."></textarea>
+        </div>
+
+        <button id="generate-btn" class="btn btn-primary">Generate Tailored Resume</button>
+      </div>
+
+      <div id="output-panel" class="output-panel hidden">
+        <div class="output-header">
+          <h2 id="output-title">Generated Resume</h2>
+          <div class="output-actions">
+            <button id="copy-btn" class="btn btn-secondary">Copy to Clipboard</button>
+            <button id="clear-btn" class="btn btn-secondary">Clear</button>
+          </div>
+        </div>
+        <div id="output-content" class="output-content"></div>
+      </div>
+
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <p>Generating tailored resume with Claude Opus... This may take 20-40 seconds.</p>
+      </div>
+
+      <div id="error-msg" class="error hidden"></div>
+    </section>
+
+    <!-- History Tab -->
+    <section id="tab-history" class="tab-content">
+      <div id="history-list" class="history-list">
+        <p class="empty-state">No resumes generated yet.</p>
+      </div>
+      <div id="history-detail" class="history-detail hidden">
+        <button id="back-btn" class="btn btn-secondary">Back to List</button>
+        <div class="output-header">
+          <h2 id="detail-title"></h2>
+          <button id="detail-copy-btn" class="btn btn-secondary">Copy to Clipboard</button>
+        </div>
+        <div id="detail-content" class="output-content"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
